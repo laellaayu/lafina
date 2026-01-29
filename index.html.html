@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio</title>
+    <style>
+        /* Reset some default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* General body and background */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0f1a2a; /* Biru Gelap */
+            color: white;
+            padding-top: 50px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: auto;
+            background-color: #1a2b3c; /* Biru lebih gelap */
+            padding: 10px 20px;
+            z-index: 1000;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin-right: 20px;
+        }
+
+        .navbar ul li {
+            margin: 0 20px;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #56c5e1;
+        }
+
+        /* Cover Page Styling */
+        .cover-page {
+            height: 100vh;
+            background-color: #0d3f59;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .cover-page h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+
+        .cover-page p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .cover-page .button {
+            background-color: #56c5e1;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cover-page .button:hover {
+            background-color: #4bb0cc;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .box {
+            background-color: #263c55;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+        }
+
+        .text-box {
+            width: 100%;
+            height: 250px; /* Memperbesar kotak teks */
+            background-color: #1f2d3d;
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            resize: none;
+            display: block;
+        }
+
+        /* Home Section Styling */
+        .home-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .home-image {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #263c55;
+            transform: translateX(6cm); /* Geser foto 6cm ke kanan */
+        }
+
+        .home-box {
+            background-color: #0d3f59;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 8px;
+            width: 500px; /* Lebar kotak lebih besar */
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transform: translateX(10cm); /* Geser kotak 10 cm ke kanan */
+        }
+
+        .home-box:hover {
+            transform: translateY(-10px) translateX(10cm); /* Tambahkan geser kanan saat hover */
+        }
+
+        .home-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .home-box p {
+            font-size: 1.2em;
+        }
+
+        /* Education Section Styling */
+        .education-box-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .education-box {
+            background-color: #263c55;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            width: 250px;  /* Lebar kotak lebih sempit */
+            min-height: 150px; /* Menambahkan tinggi minimum */
+            text-align: left;
+            display: flex;
+            flex-direction: column; /* Membuat kotak lebih fleksibel untuk konten */
+            justify-content: space-between; /* Agar kotak merata ke bawah */
+        }
+
+        .education-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .education-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .education-box li {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .skills-box {
+            background-color: #0d3f59; 
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            width: 250px; 
+            height: 350px; 
+            display: inline-block;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            vertical-align: top;
+        }
+
+        .skills-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .skills-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .skills-box p {
+            font-size: 1.2em;
+        }
+
+        .message {
+            background-color: #56c5e1;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Certification Section Styling */
+        .certification-box-container {
+            display: flex;
+            justify-content: center; /* Tengah kan kotak */
+            margin-top: 30px;
+        }
+
+        .certification-box {
+            background-color: #263c55;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            width: 50%; /* Lebar kotak lebih besar */
+            text-align: left;
+        }
+
+        .certification-box h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .certification-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .certification-box li {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Media Query untuk responsivitas pada perangkat kecil */
+        @media (max-width: 768px) {
+            .home-content {
+                flex-direction: column; /* Membuat gambar dan kotak dalam kolom di perangkat kecil */
+                align-items: center;
+                justify-content: center;
+            }
+
+            .home-image {
+                width: 200px; /* Menyesuaikan gambar lebih kecil di perangkat kecil */
+                height: auto;
+                transform: translateX(0); /* Tidak perlu geser ke kanan di perangkat kecil */
+            }
+
+            .home-box {
+                width: 80%;
+                height: auto;
+                transform: translateX(0); /* Tidak perlu geser ke kanan di perangkat kecil */
+            }
+
+            .education-box-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .education-box {
+                width: 90%;
+                margin: 10px auto;
+            }
+
+            .skills-box {
+                width: 90%;
+                margin: 10px auto;
+                height: auto;
+            }
+
+            .certification-box-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .certification-box {
+                width: 90%;
+                margin: 10px auto;
+                height: auto;
+            }
+
+            .box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#sertifikat">Certification</a></li>
+        </ul>
+    </div>
+
+    <!-- Cover Page Section -->
+    <section class="cover-page">
+        <div>
+            <h1>Welcome to My Portofolio</h1>
+            <p>Explore my Education, Skills, and Certification. Let's connect!</p>
+            <a href="#home"><button class="button">Enter My Portfolio</button></a>
+        </div>
+    </section>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Welcome to My Portofolio</h1>
+        <div class="home-content">
+            <!-- Gambar di sebelah teks -->
+            <img src="WhatsApp Image 2025-02-06 at 23.01.02 (1).jpeg" alt="Foto Saya" class="home-image">
+            <div class="home-box">
+                <h3>About me</h3>
+                <div class="text-box">I am a student at SMKN 1 Nglegok, majoring in Computer and Network Engineering (TKJ). I have a great interest in the world of technology, especially in the field of computers and networks. In the TKJ department, I learned a lot about how computer systems work, programming, and network management.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h1>Education</h1>
+        <div class="education-box-container">
+            <div class="education-box">
+                <h3>Elementary school</h3>
+                <ul>
+                    <li>I am a student at SDN Modangan 05</li>
+                    <li>(2014-2020)</li>
+                </ul>
+            </div>
+            <div class="education-box">
+                <h3>Junior high school</h3>
+                <ul>
+                    <li>I am a student at SMPN 02 Nglegok</li>
+                    <li>(2020-2023)</li>
+                </ul>
+            </div>
+            <div class="education-box">
+                <h3>Vocational School</h3>
+                <ul>
+                    <li>I am now a student at SMKN 01 Nglegok (2023-Now)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h1>Skills</h1>
+        <div class="education-box-container" style="gap: 10px;"> <!-- Mengurangi jarak antar kotak -->
+            <div class="skills-box">
+                <h3>Sysadmin</h3>
+                <h4>Debian</h4>
+                <p>-Instalasi Debian</p>
+                <p>-DNS Server</p>
+                <p>-DHCP Server</p>
+                <p>-FTP Server</p>
+                <p>-NTP Server</p>
+                <p>-SAMBA Server</p>
+                <p>-WEB Sever</p>
+                <p>-MAIL Server</p>
+            </div>
+            <div class="skills-box">
+                <h3>Networking</h3>
+                <p>-Crimping Cable</p>
+                <p>-Splicing Cable FO</p>
+                <P>-Tunnel (l2tp, PPPoE, PPTP)</P>
+                <P>-Konfigurasi AP-VAP</P>
+                <P>-Router Gateway</P>
+                <p>-Routing Static</p>
+                <p>-Simple Queue</p>
+                <p>-Wireless</p>
+                <p>-Routing OSPF</p>
+            </div>
+            <div class="skills-box">
+                <h3>Web Programming</h3>
+                <p>-HTML</p>
+                <P>-CSS</P>
+                <P>-Java Script</P>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certification Section -->
+    <section id="sertifikat">
+        <h1>Certification</h1>
+        <div class="certification-box-container">
+              <div class="certification-box">
+                <h3>Certificate</h3>
+                <ul>
+                    <li>- <a href="https://www.example.com/linux-fundamental" target="_blank">
+                        <!-- Menambahkan gambar di dalam link -->
+                        <img src="path-to-linux-image.jpg" alt="Linux Fundamental" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Linux Fundamental
+                    </a></li>
+                    <li>- <a href="https://www.example.com/network-fundamental" target="_blank">
+                        <img src="path-to-network-image.jpg" alt="Network Fundamental" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Network Fundamental
+                    </a></li>
+                    <li>- <a href="https://www.example.com/virtual-machine-fundamental" target="_blank">
+                        <img src="path-to-virtual-machine-image.jpg" alt="Virtual Machine Fundamental" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Virtual Machine Fundamental
+                    </a></li>
+                    <li>- <a href="https://www.example.com/python-fundamental" target="_blank">
+                        <img src="path-to-python-image.jpg" alt="Python Fundamental" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Python Fundamental
+                    </a></li>
+                    <li>- <a href="https://www.example.com/cybersecurity-introduction" target="_blank">
+                        <img src="path-to-cybersecurity-image.jpg" alt="Getting Started in Cybersecurity" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Getting Started In Cybersecurity
+                    </a></li>
+                    <li>- <a href="https://www.example.com/intro-to-threat-landscape" target="_blank">
+                        <img src="path-to-threat-landscape-image.jpg" alt="Introduction To The Threat Landscape" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Introduction To The Threat Landscape
+                    </a></li>
+                    <li>- <a href="https://www.example.com/technical-cybersecurity-intro" target="_blank">
+                        <img src="" alt="Technical Introduction To Cybersecurity" style="width: 30px; height: 30px; margin-right: 10px;">
+                        Technical Introduction To Cybersecurity
+                    </a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
+
+
+
+
+
+
